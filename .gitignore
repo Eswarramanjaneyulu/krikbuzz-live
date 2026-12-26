@@ -1,0 +1,33 @@
+backend/.venv/
+backend/__pycache__/
+backend/**/*.pyc
+backend/.env
+backend/krikbuzz.db
+frontend/node_modules/
+frontend/dist/
+frontend/.env
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+!.env.production.example
+
+# SQLite databases and backups
+*.db
+*.sqlite
+*.sqlite3
+*.db-*
+
+# Python virtual environments and cache
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Frontend dependencies and build
+node_modules/
+dist/
+
+# Accidental local file
+/backend/Value
