@@ -1614,24 +1614,24 @@ def predict(
     match = get_match_or_404(db, match_id)
 
     if body.innings > get_match_innings_count(match):
-    raise HTTPException(
-        status_code=422,
-        detail="Invalid innings for this match format",
-    )
+        raise HTTPException(
+            status_code=422,
+            detail="Invalid innings for this match format",
+        )
 
-format_limits = {
-    "T20": 20,
-    "ODI": 50,
-    "TEST": 450,
-}
+    format_limits = {
+        "T20": 20,
+        "ODI": 50,
+        "TEST": 450,
+    }
 
-max_overs = format_limits.get(match.match_format.upper())
+    max_overs = format_limits.get(match.match_format.upper())
 
-if max_overs is None:
-    raise HTTPException(
-        status_code=422,
-        detail="Unsupported match format",
-    )
+    if max_overs is None:
+        raise HTTPException(
+            status_code=422,
+            detail="Unsupported match format",
+        )
 
     if body.over < 0 or body.over >= max_overs:
         raise HTTPException(
